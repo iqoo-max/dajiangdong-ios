@@ -9,10 +9,10 @@ ROOT="$PWD"
 OUT="$ROOT/build"
 
 APP_ID="com.dajiangdong.issueflow"
-VERSION_NAME="1.0.0"
-VERSION_CODE="1"
+VERSION_NAME="1.0.1"
+VERSION_CODE="2"
 MIN_SDK="24"
-TARGET_SDK="35"
+TARGET_SDK="34"
 
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
 if [ ! -d "$SDK" ]; then
