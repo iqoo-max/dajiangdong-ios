@@ -5,7 +5,7 @@
 
 - App 显示名：大江东处理中心
 - 默认 Bundle ID：`com.dajiangdong.issueflow`（出包时可改）
-- 最低系统：iOS 14.0，仅 iPhone、竖屏
+- 最低系统：iOS 15.0，仅 iPhone、竖屏
 - 页面完全内置（`Resources/www/index.html`），**离线可用**，不需要服务器
 - 应用图标由现有中国邮政矢量标志生成（1024×1024）
 
