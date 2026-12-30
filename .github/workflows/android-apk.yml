@@ -1,0 +1,41 @@
+name: 打包安卓 APK
+
+on:
+  # 在仓库 Actions 里手动点 Run workflow 即可出包
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    # 安卓构建走 Linux 运行器，不受 macOS 运行器排队影响
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 查看工具链
+        run: |
+          java -version
+          ls "$ANDROID_HOME/build-tools" "$ANDROID_HOME/platforms"
+
+      - name: 编译并签名 APK
+        run: bash android/build_apk.sh
+
+      - name: 上传 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DaJiangDong-android-apk
+          path: android/build/DaJiangDong-android.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: 上传调试签名证书（用于以后同签升级）
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-debug-keystore
+          path: android/build/debug.keystore
+          if-no-files-found: ignore
+          retention-days: 30
