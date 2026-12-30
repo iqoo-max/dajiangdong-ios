@@ -1,0 +1,51 @@
+name: 打包 iOS 未签名 IPA
+
+on:
+  # 在仓库页面 Actions 里手动点 Run workflow 即可出包
+  workflow_dispatch:
+    inputs:
+      bundle_id:
+        description: "Bundle ID（留空使用 com.dajiangdong.issueflow）"
+        required: false
+        default: ""
+      display_name:
+        description: "桌面显示名（留空使用 大江东处理中心）"
+        required: false
+        default: ""
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 查看 Xcode 版本
+        run: xcodebuild -version
+
+      - name: 安装 XcodeGen
+        run: brew install xcodegen
+
+      - name: 编译并打包未签名 IPA
+        env:
+          BUNDLE_ID: ${{ github.event.inputs.bundle_id }}
+          DISPLAY_NAME: ${{ github.event.inputs.display_name }}
+        run: bash scripts/build_ipa.sh
+
+      - name: 校验产物
+        run: |
+          set -e
+          ls -lh build/*.ipa
+          unzip -l build/DaJiangDong-unsigned.ipa | head -40
+
+      - name: 上传 IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: DaJiangDong-unsigned-ipa
+          path: build/DaJiangDong-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
